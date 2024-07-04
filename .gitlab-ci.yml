@@ -26,8 +26,7 @@ depoly-test:
 
   - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
 
-  - ssh -vvv -o StrictHostKeyChecking=no amarpanjis@$SERVER_IP "cd ~/sapat && ./deploy.sh"
-  
-  # This stage will only be activated on this specified branch
+  - ssh -vvv -o StrictHostKeyChecking=no amarpanjis@$SERVER_IP "cd ~/sapat && git pull origin main && ./deploy.sh"
+
   only:
   - main
