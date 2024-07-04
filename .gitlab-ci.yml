@@ -17,11 +17,6 @@ go-build:
   script:
   - cd backend && go build -o . ./...
 
-deploy:
-  stage: deploy
-  script:
-
-    
 depoly-test:
   stage: deploy
   script:
