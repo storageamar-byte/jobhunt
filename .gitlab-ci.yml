@@ -30,7 +30,7 @@ depoly-test:
   - tar zcf ../$CI_PROJECT_NAME.tar.gz ./
   
   # SCP the compressed project from the container to designated machine
-  - scp -o StrictHostKeyChecking ../$CI_PROJECT_NAME.tar.gz root@35.201.171.244:~/builds
+  - scp -o StrictHostKeyChecking=no ../$CI_PROJECT_NAME.tar.gz root@35.201.171.244:~/builds
   
   # Now, we are going to ssh to the designated machine and do the things as follows:
   # Create a folder named the same as the project's
