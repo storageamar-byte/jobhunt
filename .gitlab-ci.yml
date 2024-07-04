@@ -26,7 +26,7 @@ depoly-test:
 
   - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
 
-  - ssh -vvv -o StrictHostKeyChecking=no amarpanjis@$SERVER_IP "cd ~/sapat && git pull origin main && ./deploy.sh"
+  - ssh -o StrictHostKeyChecking=no amarpanjis@$SERVER_IP "cd ~/sapat && git pull origin main && ./deploy.sh"
 
   only:
   - main
