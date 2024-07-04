@@ -24,6 +24,7 @@ depoly-test:
   - export CI_PROJECT_NAME=sapat
   - export CI_PROJECT_DIR=backend
   - export SERVER_IP=34.101.78.159
+  
   - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
 
   - tar zcf ../$CI_PROJECT_NAME.tar.gz ./
