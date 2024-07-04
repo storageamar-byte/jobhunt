@@ -25,6 +25,8 @@ depoly-test:
   - export CI_PROJECT_DIR=backend
   - export SERVER_IP=35.201.171.244
 
+  - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
+
   - tar zcf ../$CI_PROJECT_NAME.tar.gz ./
   
   # SCP the compressed project from the container to designated machine
