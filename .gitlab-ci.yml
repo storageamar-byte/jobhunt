@@ -22,22 +22,11 @@ depoly-test:
   script:
 
   - export CI_PROJECT_NAME=sapat
-  - export CI_PROJECT_DIR=backend
   - export SERVER_IP=34.101.78.159
-  
+
   - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
 
-  - tar zcf ../$CI_PROJECT_NAME.tar.gz ./
-  
-  # SCP the compressed project from the container to designated machine
-  - scp -vvv -i id_ed25519 -o StrictHostKeyChecking=no ../$CI_PROJECT_NAME.tar.gz amarpanjis@34.101.78.159:~/builds
-  
-  # Now, we are going to ssh to the designated machine and do the things as follows:
-  # Create a folder named the same as the project's
-  # Depress the previously packed project into this folder, and omit the depressing message.
-  # Revise the authority of this folder
-  # Get into this folder, and run npm rebuild, and turn on the previously set up Daemon service
-  # - ssh root@yourIP "mkdir -p $CI_PROJECT_DIR/$CI_PROJECT_NAME && tar zxf $CI_PROJECT_DIR/$CI_PROJECT_NAME.tar.gz -C $CI_PROJECT_DIR/$CI_PROJECT_NAME && chmod -R 655 $CI_PROJECT_DIR/$CI_PROJECT_NAME && cd $CI_PROJECT_DIR/$CI_PROJECT_NAME && npm rebuild && /etc/init.d/$CI_PROJECT_NAME restart"
+  - ssh amarpanjis@$SERVER_IP "cd ~/sapat && ./deploy.sh"
   
   # This stage will only be activated on this specified branch
   only:
