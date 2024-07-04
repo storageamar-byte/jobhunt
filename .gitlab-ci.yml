@@ -23,13 +23,13 @@ depoly-test:
 
   - export CI_PROJECT_NAME=sapat
   - export CI_PROJECT_DIR=backend
-  - export SERVER_IP=35.201.171.244
+  - export SERVER_IP=34.101.78.159
   - echo $CI_PROJECT_NAME $CI_PROJECT_DIR $SERVER_IP $CI_COMMIT_REF_NAME
 
   - tar zcf ../$CI_PROJECT_NAME.tar.gz ./
   
   # SCP the compressed project from the container to designated machine
-  - scp -o StrictHostKeyChecking=no ../$CI_PROJECT_NAME.tar.gz root@35.201.171.244:~/builds
+  - scp -o StrictHostKeyChecking=no ../$CI_PROJECT_NAME.tar.gz root@34.101.78.159:~/builds
   
   # Now, we are going to ssh to the designated machine and do the things as follows:
   # Create a folder named the same as the project's
