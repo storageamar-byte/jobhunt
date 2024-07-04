@@ -1,3 +1,5 @@
 cd backend
-go build -o . ./...
-./service
+pwd
+cd ../frontend
+pwd
+git pull origin main
